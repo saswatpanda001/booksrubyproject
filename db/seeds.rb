@@ -141,5 +141,19 @@ puts "Reviews table populated with #{Review.count} reviews."
 
 
 
+# Path to your CSV file
+csv_file_path = Rails.root.join('db', '../datasets/location.csv')
 
+# Read CSV and update users
+CSV.foreach(csv_file_path, headers: true).with_index do |row, index|
+  user = User.find_by(id: index + 1)
+  
+  if user
+    user.update(latitude: row['Latitude'].to_f, longitude: row['Longitude'].to_f)
+    puts "Updated user #{user.id} with Latitude: #{row['Latitude']}, Longitude: #{row['Longitude']}"
+  else
+    puts "User with ID #{index + 1} not found."
+  end
+end
 
+puts "✅ Seeding completed!"

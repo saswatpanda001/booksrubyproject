@@ -8,11 +8,11 @@ default: &default
 
 development:
   <<: *default
-  database: test_ruby_project
+  database: booksruby
 
 test:
   <<: *default
-  database: test_ruby_project
+  database: booksruby
 
 
 production:
